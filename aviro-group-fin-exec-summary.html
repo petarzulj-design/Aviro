@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aviro Group × Fin — Executive Summary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ic-navy:#1F2D5C; --ic-navy-dark:#131D40;
+    --ic-blue:#286EFA; --ic-blue-light:#E8ECF5;
+    --ink:#0F172A; --ink-2:#334155; --muted:#64748B;
+    --line:#E5E7EB; --line-soft:#F1F5F9; --bg:#F7F8FB; --card:#FFFFFF;
+    --accent:#FF6B47; --accent-soft:#FFF1EB;
+    --good:#16A34A; --good-bg:#ECFDF5; --good-line:#BBF7D0;
+    --warm:#F59E0B; --warm-bg:#FFFBEB;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter Tight',-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.6;
+    -webkit-font-smoothing:antialiased; padding-bottom:80px;
+  }
+  .container{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  /* Header */
+  header{
+    background:linear-gradient(135deg,var(--ic-navy) 0%,var(--ic-navy-dark) 100%);
+    color:white; padding:64px 0 72px; position:relative; overflow:hidden;
+  }
+  header::after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;
+    background:radial-gradient(circle,rgba(255,107,71,.18) 0%,transparent 70%);border-radius:50%;}
+  header::before{content:"";position:absolute;left:-160px;bottom:-180px;width:460px;height:460px;
+    background:radial-gradient(circle,rgba(40,110,250,.20) 0%,transparent 70%);border-radius:50%;}
+  .header-grid{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;position:relative;z-index:1;}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:18px;}
+  .header-left h1{font-size:52px;font-weight:800;line-height:1.05;margin-bottom:18px;letter-spacing:-1.5px;}
+  .header-left h1 .x{color:rgba(255,255,255,.45);font-weight:300;}
+  .header-left h1 .accent{color:var(--accent);}
+  .header-left .sub{font-size:17px;color:rgba(255,255,255,.82);max-width:640px;line-height:1.55;}
+  .header-right{text-align:right;font-size:13px;color:rgba(255,255,255,.72);flex-shrink:0;line-height:1.9;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);padding:18px 22px;border-radius:10px;backdrop-filter:blur(6px);}
+  .header-right strong{color:white;font-weight:600;}
+  @media(max-width:800px){.header-grid{flex-direction:column;align-items:flex-start;}.header-left h1{font-size:38px;}.header-right{text-align:left;}}
+
+  /* Sticky pill nav */
+  .shortcut-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  .shortcut-nav-inner{max-width:1080px;margin:0 auto;padding:12px 32px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+  .shortcut-nav-inner::-webkit-scrollbar{display:none;}
+  .shortcut-pill{flex-shrink:0;padding:8px 14px;border-radius:8px;background:var(--line-soft);color:var(--ink-2);
+    font-size:13px;font-weight:600;text-decoration:none;transition:all .15s;white-space:nowrap;border:1px solid transparent;}
+  .shortcut-pill:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);}
+
+  /* Sections */
+  section.block{margin-top:56px;scroll-margin-top:80px;}
+  .block.first{margin-top:48px;}
+  .section-head{margin-bottom:28px;}
+  .section-eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-soft);padding:5px 10px;border-radius:4px;margin-bottom:12px;}
+  section.block h2{font-size:30px;font-weight:800;color:var(--ic-navy);letter-spacing:-.8px;line-height:1.15;margin-bottom:8px;}
+  section.block .section-sub{font-size:15px;color:var(--muted);max-width:760px;}
+
+  /* Suite grid */
+  .suite-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  @media(max-width:800px){.suite-grid{grid-template-columns:1fr;}}
+  .suite-card{background:white;border:1px solid var(--line);border-radius:14px;padding:24px 24px;transition:all .2s;}
+  .suite-card:hover{border-color:var(--ic-blue);transform:translateY(-3px);box-shadow:0 10px 24px rgba(40,110,250,.08);}
+  .suite-card .ic{width:42px;height:42px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .suite-card .ic svg{width:22px;height:22px;}
+  .suite-card h3{font-size:16px;font-weight:700;color:var(--ic-navy);margin-bottom:6px;letter-spacing:-.2px;}
+  .suite-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55;}
+
+  /* Plan comparison head-to-head */
+  .plans-wrap{background:linear-gradient(135deg,var(--ic-navy) 0%,var(--ic-navy-dark) 100%);border-radius:18px;
+    padding:36px 40px 34px;color:white;position:relative;overflow:hidden;}
+  .plans-wrap::after{content:"";position:absolute;right:-130px;top:-130px;width:380px;height:380px;
+    background:radial-gradient(circle,rgba(255,107,71,.18) 0%,transparent 70%);border-radius:50%;}
+  .plans-head{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;position:relative;z-index:1;}
+  .plans-subhead{font-size:13.5px;color:rgba(255,255,255,.78);margin-bottom:22px;position:relative;z-index:1;line-height:1.5;}
+  .plans-subhead strong{color:#fff;font-weight:700;}
+  .plans-note{margin-top:16px;position:relative;z-index:1;display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:14px 16px;font-size:13.5px;color:rgba(255,255,255,.9);line-height:1.55;}
+  .plans-note .star{color:var(--accent);font-weight:800;flex-shrink:0;}
+  .plans-note strong{color:#fff;font-weight:700;}
+  .plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative;z-index:1;}
+  @media(max-width:800px){.plans-grid{grid-template-columns:1fr;}}
+  .plan-card{background:white;border-radius:12px;padding:24px 24px 22px;color:var(--ink);display:flex;flex-direction:column;}
+  .plan-card.adv{border-top:4px solid var(--ic-blue);}
+  .plan-card.exp{border-top:4px solid var(--accent);box-shadow:0 14px 40px rgba(255,107,71,.18);}
+  .plan-card .plan-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+  .plan-card .plan-name{font-size:20px;font-weight:800;color:var(--ic-navy);letter-spacing:-.4px;}
+  .plan-card .rec-tag{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:white;background:var(--accent);padding:4px 9px;border-radius:4px;}
+  .plan-card .plan-for{font-size:13px;color:var(--muted);margin-bottom:16px;}
+  .plan-card ul{list-style:none;}
+  .plan-card li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);padding:7px 0;border-top:1px solid var(--line-soft);line-height:1.4;}
+  .plan-card li:first-child{border-top:none;}
+  .plan-card li .ck{flex-shrink:0;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .plan-card li.has .ck{background:var(--good-bg);color:var(--good);}
+  .plan-card li.no{color:var(--muted);}
+  .plan-card li.no .ck{background:var(--line-soft);color:var(--muted);}
+  .plan-card li .ck svg{width:11px;height:11px;}
+
+  .commercials{margin-top:14px;background:white;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:24px 28px;}
+  .commercials h3{font-size:16px;font-weight:700;color:var(--ic-navy);margin-bottom:6px;}
+  .commercials p{font-size:14px;color:var(--ink-2);line-height:1.6;margin-bottom:14px;}
+  .offer-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .offer{flex:1;min-width:240px;background:var(--line-soft);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .offer .ol{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .offer .on{font-size:17px;font-weight:800;color:var(--ic-navy);margin-bottom:8px;}
+  .placeholder{display:inline-block;color:#9a4a00;background:#fff6ec;border:1px dashed #e0b483;border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:600;}
+  .offer.rec{position:relative;background:#fff;border:2px solid var(--accent);box-shadow:0 14px 34px rgba(255,107,71,.22);padding-top:24px;}
+  .offer.rec::before{content:"★ Recommended";position:absolute;top:-12px;left:18px;background:var(--accent);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:5px 12px;border-radius:999px;box-shadow:0 6px 14px rgba(255,107,71,.45);}
+  .offer.rec .ol{color:var(--accent);}
+  .offer .price{margin-top:2px;}
+  .offer .price .per{font-size:30px;font-weight:800;color:var(--ic-navy);letter-spacing:-.6px;}
+  .offer .price .unit{font-size:13px;color:var(--muted);font-weight:600;}
+  .offer .list-line{font-size:12.5px;color:var(--muted);margin:5px 0 12px;}
+  .offer .list-line s{color:var(--muted);}
+  .offer .disc{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--good);background:var(--good-bg);padding:2px 8px;border-radius:999px;margin-left:4px;}
+  .offer .price-lines{list-style:none;margin:0;padding:0;}
+  .offer .price-lines li{font-size:13px;color:var(--ink-2);padding:6px 0;border-top:1px solid var(--line);}
+  .offer .price-lines li:first-child{border-top:none;}
+  .offer .price-lines li strong{color:var(--ic-navy);font-weight:700;}
+  .offer .price-lines li.save{color:var(--good);font-weight:700;border-top:none;padding-top:8px;}
+  .offer .price-lines .sub{color:var(--muted);}
+  .addon{margin-top:14px;background:var(--accent-soft);border:1px solid #FFD4C4;border-radius:12px;padding:18px 22px;}
+  .addon-head{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+  .addon p{font-size:14px;color:var(--ink-2);line-height:1.6;margin-bottom:12px;}
+  .addon p s{color:var(--muted);}
+  .addon p strong{color:var(--ic-navy);font-weight:700;}
+  .addon .bundle{font-size:14px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 16px;display:inline-block;}
+  .addon .bundle strong{font-size:16px;font-weight:800;color:var(--ic-navy);}
+  .copilot-why{margin-top:14px;background:white;border:1px solid var(--line);border-radius:14px;padding:24px 28px;}
+  .copilot-why .cw-head{font-size:16px;font-weight:700;color:var(--ic-navy);margin-bottom:16px;}
+  .cw-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:800px){.cw-grid{grid-template-columns:1fr;}}
+  .cw-item{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);line-height:1.5;}
+  .cw-item .ic{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;}
+  .cw-item .ic svg{width:18px;height:18px;}
+  .cw-item strong{color:var(--ink);font-weight:700;}
+  .cw-knowledge{margin-top:18px;display:flex;gap:13px;align-items:flex-start;background:var(--ic-blue-light);border:1px solid #c9d6ff;border-radius:10px;padding:16px 18px;font-size:14px;color:var(--ink-2);line-height:1.6;}
+  .cw-knowledge .ic{flex-shrink:0;width:36px;height:36px;border-radius:9px;background:#fff;color:var(--ic-blue);display:flex;align-items:center;justify-content:center;border:1px solid #c9d6ff;}
+  .cw-knowledge .ic svg{width:19px;height:19px;}
+  .cw-knowledge strong{color:var(--ic-navy);font-weight:700;}
+  .important-note{margin-top:18px;background:linear-gradient(135deg,var(--ic-navy) 0%,var(--ic-navy-dark) 100%);border-radius:16px;padding:28px 32px;color:#fff;position:relative;overflow:hidden;}
+  .important-note::after{content:"";position:absolute;right:-100px;top:-100px;width:300px;height:300px;background:radial-gradient(circle,rgba(255,107,71,.22) 0%,transparent 70%);border-radius:50%;}
+  .important-note .in-badge{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;position:relative;z-index:1;}
+  .important-note .in-badge svg{width:15px;height:15px;}
+  .important-note h3{font-size:21px;font-weight:800;letter-spacing:-.3px;line-height:1.2;margin-bottom:10px;position:relative;z-index:1;}
+  .important-note p{font-size:15px;line-height:1.65;color:rgba(255,255,255,.88);position:relative;z-index:1;}
+  .important-note p strong{color:#fff;font-weight:700;}
+
+  /* Stats banner */
+  .stats-banner{background:linear-gradient(135deg,var(--ic-navy) 0%,var(--ic-navy-dark) 100%);border-radius:16px;padding:36px 40px;color:white;position:relative;overflow:hidden;}
+  .stats-banner::after{content:"";position:absolute;right:-100px;top:-100px;width:320px;height:320px;background:radial-gradient(circle,rgba(255,107,71,.20) 0%,transparent 70%);border-radius:50%;}
+  .stats-banner-head{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:22px;position:relative;z-index:1;}
+  .stats-banner-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;position:relative;z-index:1;}
+  @media(max-width:800px){.stats-banner-grid{grid-template-columns:repeat(2,1fr);gap:24px;}}
+  .mega-stat .value{font-size:44px;font-weight:800;line-height:1;letter-spacing:-1.5px;margin-bottom:8px;color:white;}
+  .mega-stat .value .unit{font-size:18px;font-weight:600;color:rgba(255,255,255,.65);margin-left:2px;}
+  .mega-stat .label{font-size:13px;color:rgba(255,255,255,.72);line-height:1.45;}
+  .stats-foot{margin-top:18px;font-size:12px;position:relative;z-index:1;color:rgba(255,255,255,.5);}
+
+  /* Operator hero (warm) + 5-area grid */
+  .operator-hero{background:linear-gradient(135deg,#FFF1EB 0%,#FFE4D6 100%);border-radius:18px;padding:40px 44px 36px;border:1px solid #FFD4C4;position:relative;overflow:hidden;}
+  .operator-hero::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;background:radial-gradient(circle,rgba(255,107,71,.22) 0%,transparent 70%);border-radius:50%;}
+  .operator-hero .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:white;background:var(--accent);padding:6px 12px;border-radius:4px;margin-bottom:18px;position:relative;z-index:1;}
+  .operator-hero h3{font-size:28px;font-weight:800;color:var(--ic-navy);letter-spacing:-.6px;line-height:1.15;margin-bottom:14px;max-width:760px;position:relative;z-index:1;}
+  .operator-hero .lead{font-size:15.5px;color:var(--ink-2);line-height:1.65;max-width:760px;position:relative;z-index:1;}
+  .operator-hero .lead strong{color:var(--ic-navy);font-weight:700;}
+  .operator-areas{margin-top:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  @media(max-width:900px){.operator-areas{grid-template-columns:repeat(2,1fr);}}
+  .area-card{background:white;border:1px solid var(--line);border-radius:12px;padding:20px 18px 22px;transition:all .2s;display:flex;flex-direction:column;}
+  .area-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 26px rgba(255,107,71,.12);}
+  .area-card .number{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:12px;}
+  .area-card .ic{width:38px;height:38px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .area-card .ic svg{width:20px;height:20px;}
+  .area-card .t{font-size:14px;font-weight:700;color:var(--ic-navy);margin-bottom:8px;line-height:1.25;}
+  .area-card .d{font-size:12.5px;color:var(--ink-2);line-height:1.5;margin-bottom:10px;}
+  .area-card .match{margin-top:auto;font-size:11.5px;font-weight:600;color:var(--good);background:var(--good-bg);padding:6px 10px;border-radius:5px;line-height:1.35;}
+  .area-card .match.warm{color:var(--warm);background:var(--warm-bg);}
+
+  /* Customer cards */
+  .customer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:800px){.customer-grid{grid-template-columns:1fr;}}
+  .customer-card{background:white;border:1px solid var(--line);border-radius:14px;padding:26px 28px;position:relative;overflow:hidden;transition:all .2s;}
+  .customer-card:hover{border-color:var(--ic-blue);box-shadow:0 12px 30px rgba(15,23,42,.08);transform:translateY(-3px);}
+  .customer-card .brand-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .customer-card .brand-name{font-size:20px;font-weight:800;color:var(--ic-navy);letter-spacing:-.4px;}
+  .customer-card .tag{font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:4px;white-space:nowrap;}
+  .customer-card .desc{font-size:14px;color:var(--ink-2);line-height:1.6;}
+  .customer-card.peer-card{background:linear-gradient(135deg,var(--ic-navy) 0%,var(--ic-navy-dark) 100%);border-color:var(--ic-navy);color:rgba(255,255,255,.92);}
+  .customer-card.peer-card .brand-name{color:white;}
+  .customer-card.peer-card .tag{color:white;background:rgba(255,107,71,.2);}
+  .customer-card.peer-card .desc{color:rgba(255,255,255,.85);}
+  .cust-foot{margin-top:16px;font-size:12.5px;color:var(--muted);}
+
+  /* Next steps */
+  .next-wrap{background:white;border:1px solid var(--line);border-radius:16px;padding:30px 34px;}
+  .next-list{list-style:none;counter-reset:step;display:grid;gap:14px;}
+  .next-list li{counter-increment:step;display:flex;gap:16px;align-items:flex-start;font-size:14.5px;color:var(--ink-2);line-height:1.55;}
+  .next-list li::before{content:counter(step);flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--ic-navy);color:white;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;}
+  .next-list li strong{color:var(--ink);font-weight:700;}
+  .next-note{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);}
+
+  /* What's new (launches) */
+  .launch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .launch-grid .launch-card:first-child{grid-column:span 2;}
+  @media(max-width:800px){.launch-grid{grid-template-columns:1fr;}.launch-grid .launch-card:first-child{grid-column:span 1;}}
+  .launch-card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px 24px;position:relative;transition:all .2s;display:flex;flex-direction:column;}
+  .launch-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 24px rgba(255,107,71,.12);}
+  .launch-card .top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .launch-card .ic-wrap{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;}
+  .launch-card .ic-wrap svg{width:20px;height:20px;}
+  .launch-card .new-pill{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:white;background:var(--accent);padding:4px 9px;border-radius:4px;}
+  .launch-card h3{font-size:16px;font-weight:700;color:var(--ic-navy);margin-bottom:6px;letter-spacing:-.2px;}
+  .launch-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55;}
+  .launch-card.featured{background:linear-gradient(135deg,var(--ic-navy) 0%,var(--ic-navy-dark) 100%);border-color:var(--ic-navy);color:white;}
+  .launch-card.featured h3{color:white;font-size:19px;}
+  .launch-card.featured p{color:rgba(255,255,255,.85);font-size:14px;}
+  .launch-card.featured .ic-wrap{background:rgba(255,107,71,.20);}
+  .launch-card.featured .new-pill{background:white;color:var(--accent);}
+  .launch-card .op-demo{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;font-weight:800;letter-spacing:.2px;text-decoration:none;padding:12px 20px;border-radius:9px;background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(255,107,71,.40);transition:transform .15s,box-shadow .15s;}
+  .launch-card .op-demo svg{width:16px;height:16px;}
+  .launch-card .op-demo:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,107,71,.55);text-decoration:none;}
+  .launch-card.featured .op-demo{background:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.30);}
+  .whats-new-velocity{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:8px 14px;border-radius:999px;}
+
+  /* Footer */
+  footer{margin-top:56px;}
+  .sig-card{background:linear-gradient(135deg,var(--ic-navy) 0%,var(--ic-navy-dark) 100%);border-radius:16px;padding:30px 36px;color:white;position:relative;overflow:hidden;}
+  .sig-card::after{content:"";position:absolute;right:-100px;bottom:-120px;width:320px;height:320px;background:radial-gradient(circle,rgba(255,107,71,.18) 0%,transparent 70%);border-radius:50%;}
+  .sig-card .name{font-size:20px;font-weight:800;position:relative;z-index:1;}
+  .sig-card .role{color:rgba(255,255,255,.75);font-size:14px;margin:4px 0 10px;position:relative;z-index:1;}
+  .sig-card a{color:var(--accent);text-decoration:none;font-weight:600;position:relative;z-index:1;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-grid">
+      <div class="header-left">
+        <div class="eyebrow">Executive Summary · For Aviro Group leadership</div>
+        <h1>Aviro Group <span class="x">×</span> <span class="accent">Fin</span></h1>
+        <p class="sub">Your customer-facing live chat for the new platform, starting with one brand, built to scale across the portfolio, with AI you turn up only where it wins.</p>
+      </div>
+      <div class="header-right">
+        <div><strong>Call</strong> · 8 June 2026 · 20 min</div>
+        <div><strong>Aviro Group</strong> · David Williams, Head of Operations</div>
+        <div><strong>Fin (Intercom)</strong> · Petar Zulj, Account Executive</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="shortcut-nav">
+  <div class="shortcut-nav-inner">
+    <a class="shortcut-pill" href="#suite">The Intercom Suite</a>
+    <a class="shortcut-pill" href="#customers">Who runs on Fin</a>
+    <a class="shortcut-pill" href="#whats-new">What's new</a>
+    <a class="shortcut-pill" href="#plans">Plans &amp; commercials</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- The Intercom Suite -->
+  <section class="block first" id="suite">
+    <div class="section-head">
+      <span class="section-eyebrow">The platform</span>
+      <h2>What the Intercom Suite consists of</h2>
+      <p class="section-sub">Fin (Intercom) is one AI-first customer service platform. These are the building blocks you would be turning on, use them together, or start with live chat and add the rest as you grow.</p>
+    </div>
+    <div class="suite-grid">
+      <div class="suite-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Fin AI Agent</h3>
+        <p>Resolves customer questions instantly, 24/7, across live chat, email and social, in 45+ languages.</p>
+      </div>
+      <div class="suite-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 10h18M8 21h8"/></svg></div>
+        <h3>Helpdesk &amp; Live Chat</h3>
+        <p>Live chat is the front door for your players, backed by a complete helpdesk: a shared inbox, tickets and omnichannel support. A full product, not just a chat widget.</p>
+      </div>
+      <div class="suite-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Fin AI Copilot</h3>
+        <p>An AI assistant beside every agent, drafting answers and surfacing knowledge in real time.</p>
+      </div>
+      <div class="suite-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
+        <h3>Proactive Support</h3>
+        <p>Outbound messages, banners, product tours and a self-serve Help Center to deflect demand before it reaches the queue.</p>
+      </div>
+      <div class="suite-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v6M20 6h-7a4 4 0 0 0-4 4v8"/></svg></div>
+        <h3>Workflows &amp; Automation</h3>
+        <p>No-code routing, assignment rules and bots that send every conversation to the right place.</p>
+      </div>
+      <div class="suite-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></div>
+        <h3>Reporting &amp; Insights</h3>
+        <p>Live dashboards, SLA tracking and AI-driven insights across the whole operation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who runs on Fin -->
+  <section class="block" id="customers">
+    <div class="section-head">
+      <span class="section-eyebrow">Who runs on Fin</span>
+      <h2>Trusted at the frontier, and across online betting / gaming</h2>
+    </div>
+    <div class="customer-grid">
+      <div class="customer-card peer-card">
+        <div class="brand-row"><div class="brand-name">Anthropic</div><div class="tag">Frontier AI</div></div>
+        <div class="desc">The team behind Claude runs its own customer support on Fin, the same engine you would be deploying.</div>
+      </div>
+      <div class="customer-card">
+        <div class="brand-row"><div class="brand-name">Polymarket</div><div class="tag">Prediction markets</div></div>
+        <div class="desc">The world's largest prediction-market platform runs its player support on Fin.</div>
+      </div>
+      <div class="customer-card">
+        <div class="brand-row"><div class="brand-name">Casumo</div><div class="tag">Casino &amp; Sportsbook · Malta</div></div>
+        <div class="desc">The Maltese online casino and sportsbook operator runs its player support on Fin.</div>
+      </div>
+      <div class="customer-card">
+        <div class="brand-row"><div class="brand-name">Dabble</div><div class="tag">Betting · Australia</div></div>
+        <div class="desc">The social betting app uses Fin as the front line for player questions, resolving a majority automatically.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's new at Fin -->
+  <section class="block" id="whats-new">
+    <div class="section-head">
+      <span class="section-eyebrow">Just shipped, last 3 months</span>
+      <h2>What's new at Fin</h2>
+      <p class="section-sub"><strong>Every product below shipped in the last three months</strong>, all built in-house. That pace of shipping is one of the reasons Fin stays ahead.</p>
+      <div class="whats-new-velocity">⚡ All 5 launches below: shipped in the last 3 months</div>
+    </div>
+
+    <div class="launch-grid">
+
+      <div class="launch-card featured">
+        <div class="top-row">
+          <div class="ic-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.8 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg></div>
+          <div class="new-pill">Flagship</div>
+        </div>
+        <h3>Fin Operator</h3>
+        <p>One AI agent for understanding, managing, and improving your customer experience. Spots problems, finds opportunities, and acts on them, with every change flowing through a human-approval proposal system. Built on 50+ purpose-built tools and 10+ skills across five operational areas.</p>
+        <a class="op-demo" href="https://fin.ai/operator"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch the Operator demo →</a>
+      </div>
+
+      <div class="launch-card">
+        <div class="top-row">
+          <div class="ic-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
+          <div class="new-pill">New</div>
+        </div>
+        <h3>Apex LLM</h3>
+        <p>Fin's proprietary LLM, purpose-built for customer service. Orchestrated alongside frontier models like Claude and OpenAI to pick the right model for every task.</p>
+      </div>
+
+      <div class="launch-card">
+        <div class="top-row">
+          <div class="ic-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+          <div class="new-pill">New</div>
+        </div>
+        <h3>Fin for Sales</h3>
+        <p>Fin as a 24/7 sales rep on pre-purchase flows. Engages high-intent buyers when human agents are offline. WHOOP credits Fin for 130% more sales attribution.</p>
+      </div>
+
+      <div class="launch-card">
+        <div class="top-row">
+          <div class="ic-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+          <div class="new-pill">New</div>
+        </div>
+        <h3>Fin for eCommerce</h3>
+        <p>Tailored for online retail: order status, shipping tracking, returns, and product questions resolved automatically via WooCommerce, Shopify, and other commerce integrations.</p>
+      </div>
+
+      <div class="launch-card">
+        <div class="top-row">
+          <div class="ic-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+          <div class="new-pill">New</div>
+        </div>
+        <h3>Monitors</h3>
+        <p>Proactive alerts when Fin's performance drifts on specific topics, use cases, or customer segments. Catches regressions before they impact customers.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Plans & commercials -->
+  <section class="block" id="plans">
+    <div class="section-head">
+      <span class="section-eyebrow">Plans &amp; commercials</span>
+      <h2>Advanced vs Expert</h2>
+      <p class="section-sub">Advanced is enough to launch one brand. Given a multi-brand future, VIP players and a 20+ agent operation, Expert is what gives leadership control and visibility as you scale.</p>
+    </div>
+    <div class="plans-wrap">
+      <div class="plans-head">Side by side · live chat</div>
+      <div class="plans-subhead">This is a <strong>live chat comparison</strong>, the capabilities that matter most for your player support today.</div>
+      <div class="plans-grid">
+        <div class="plan-card adv">
+          <div class="plan-top"><div class="plan-name">Advanced</div></div>
+          <div class="plan-for">Launch a single brand</div>
+          <ul>
+            <li class="has"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Live chat / Messenger on website</li>
+            <li class="has"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Fin AI Agent (automated resolutions)</li>
+            <li class="has"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>EU data hosting</li>
+            <li class="no"><span class="ck">—</span>Multi-brand in one workspace</li>
+            <li class="no"><span class="ck">—</span>SLA tracking &amp; targets (VIP vs non-VIP)</li>
+            <li class="no"><span class="ck">—</span>Live, real-time dashboards</li>
+            <li class="no"><span class="ck">—</span>Workload management &amp; smart routing</li>
+            <li class="no"><span class="ck">—</span>Per-agent concurrent chat limits</li>
+            <li class="no"><span class="ck">—</span>Office hours</li>
+          </ul>
+        </div>
+        <div class="plan-card exp">
+          <div class="plan-top"><div class="plan-name">Expert</div><div class="rec-tag">Recommended</div></div>
+          <div class="plan-for">Built to scale across brands</div>
+          <ul>
+            <li class="has"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Live chat / Messenger on website</li>
+            <li class="has"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Fin AI Agent (automated resolutions)</li>
+            <li class="has"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>EU data hosting</li>
+            <li class="has"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Multi-brand in one workspace</li>
+            <li class="has"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>SLA tracking &amp; targets (VIP vs non-VIP)</li>
+            <li class="has"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Live, real-time dashboards</li>
+            <li class="has"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Workload management &amp; smart routing</li>
+            <li class="has"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Per-agent concurrent chat limits</li>
+            <li class="has"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Office hours</li>
+          </ul>
+        </div>
+      </div>
+      <div class="plans-note"><span class="star">★</span><div>The table above covers <strong>live chat only</strong>. Expert and Advanced differ in many more areas, reporting and analytics, automation and workflows, security and permissions, support levels and more. Your AE can walk through the full breakdown.</div></div>
+    </div>
+
+    <div class="commercials">
+      <h3>Commercials</h3>
+      <p>Two offers below, both for <strong>20 seats on a 12-month term</strong> with <strong>Fin Copilot included</strong>.</p>
+      <div class="offer-row">
+        <div class="offer">
+          <div class="ol">Offer A — Advanced + Copilot · 20 seats</div>
+          <div class="price"><span class="per">$113.15</span> <span class="unit">/ seat / mo all-in</span></div>
+          <div class="list-line">Advanced plan with Fin Copilot included</div>
+          <ul class="price-lines">
+            <li>Advanced: <strong>$84.15</strong> <span class="sub">/ seat (15% off $99.00)</span></li>
+            <li>Fin Copilot: <strong>$29.00</strong> <span class="sub">/ seat (off $35.00 list)</span></li>
+            <li>20 seats: <strong>$2,263.00 / mo</strong> <span class="sub">(list $2,680.00)</span></li>
+            <li>Annual (12-mo term): <strong>$27,156.00</strong> <span class="sub">(list $32,160.00)</span></li>
+            <li class="save">You save $5,004.00 / year</li>
+          </ul>
+        </div>
+        <div class="offer rec">
+          <div class="ol">Offer B — Expert + Copilot · 20 seats</div>
+          <div class="price"><span class="per">$156.88</span> <span class="unit">/ seat / mo all-in</span></div>
+          <div class="list-line">Expert plan with Fin Copilot included</div>
+          <ul class="price-lines">
+            <li>Expert: <strong>$127.88</strong> <span class="sub">/ seat (8% off $139.00)</span></li>
+            <li>Fin Copilot: <strong>$29.00</strong> <span class="sub">/ seat (off $35.00 list)</span></li>
+            <li>20 seats: <strong>$3,137.60 / mo</strong> <span class="sub">(list $3,480.00)</span></li>
+            <li>Annual (12-mo term): <strong>$37,651.20</strong> <span class="sub">(list $41,760.00)</span></li>
+            <li class="save">You save $4,108.80 / year</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copilot-why">
+        <div class="cw-head">Why Fin Copilot in a live chat environment</div>
+        <div class="cw-grid">
+          <div class="cw-item">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
+            <div><strong>Faster replies.</strong> Copilot drafts and suggests responses in real time, so agents resolve player chats quicker, even at peak volume.</div>
+          </div>
+          <div class="cw-item">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div><strong>Consistent, accurate answers.</strong> Every agent responds with the same on-brand, correct information, fewer mistakes on payouts, bonuses and KYC.</div>
+          </div>
+          <div class="cw-item">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+            <div><strong>Faster agent onboarding.</strong> New hires ramp quickly without leaning on senior staff, useful across a 20+ agent team and new brands.</div>
+          </div>
+          <div class="cw-item">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+            <div><strong>Tone &amp; translation on the fly.</strong> Rephrase, adjust tone or translate a reply instantly, handy for the Turkish market and multilingual players.</div>
+          </div>
+        </div>
+        <div class="cw-knowledge">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div><strong>Connects to your knowledge sources.</strong> Copilot can draw on several sources at once, your public help center, internal docs, past conversations, and crucially <strong>your existing Freshdesk knowledge base</strong>, so agents get grounded answers from content you already have, with nothing to rebuild.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="important-note">
+      <div class="in-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Important note</div>
+      <h3>This replaces Freshdesk, not just your live chat</h3>
+      <p>Both offers include the <strong>full Intercom Suite</strong>, not only live chat: omnichannel Help Desk, tickets, the agent Inbox, workflows and automation, and reporting. That means you can <strong>move your Freshdesk seats over entirely</strong>, internal cross-department tickets (finance, security, KYC) included, and consolidate two tools and their combined cost into a single platform, rather than paying for both.</p>
+    </div>
+  </section>
+
+
+</div>
+</body>
+</html>
